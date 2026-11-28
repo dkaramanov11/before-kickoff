@@ -1,15 +1,26 @@
 import { useEffect, useState } from 'react'
 import { getMatches } from '../api/matchesApi'
-import { getDateInSkopje, getTodayDate } from '../utils/calendar'
+import {
+    getDateInSkopje,
+    getTodayDate,
+    isValidCalendarDate,
+} from '../utils/calendar'
 
-export function useInitialMatchDate() {
+export function useInitialMatchDate(preferredDate = null) {
+    const hasPreferredDate = isValidCalendarDate(preferredDate)
+
     const [initialDate, setInitialDate] = useState(null)
     const [error, setError] = useState(null)
 
     useEffect(() => {
+        if (hasPreferredDate) return
+
         const controller = new AbortController()
 
         async function loadInitialDate() {
+            setInitialDate(null)
+            setError(null)
+
             try {
                 const matches = await getMatches({
                     dateFrom: getTodayDate(),
@@ -48,11 +59,14 @@ export function useInitialMatchDate() {
         loadInitialDate()
 
         return () => controller.abort()
-    }, [])
+    }, [hasPreferredDate])
 
     return {
-        initialDate,
-        isLoading: initialDate === null && error === null,
-        error,
+        initialDate: hasPreferredDate ? preferredDate : initialDate,
+        isLoading:
+            !hasPreferredDate &&
+            initialDate === null &&
+            error === null,
+        error: hasPreferredDate ? null : error,
     }
 }

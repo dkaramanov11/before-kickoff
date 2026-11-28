@@ -1,11 +1,57 @@
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/layout/PageHeader'
 import MatchesList from '../components/matches/MatchesList'
 import StandingsTable from '../components/standings/StandingsTable'
 import { useInitialMatchDate } from '../hooks/useInitialMatchDate'
-import { getTodayDate } from '../utils/calendar'
+import {
+    getTodayDate,
+    isValidCalendarDate,
+} from '../utils/calendar'
+import {
+    getSavedMatchDate,
+    saveMatchDate,
+} from '../utils/matchDateStorage'
 
 function MatchesPage() {
-    const { initialDate, isLoading, error } = useInitialMatchDate()
+    const [searchParams, setSearchParams] = useSearchParams()
+    const [savedDate] = useState(getSavedMatchDate)
+
+    const dateParam = searchParams.get('date')
+
+    const preferredDate = isValidCalendarDate(dateParam)
+        ? dateParam
+        : savedDate
+
+    const { initialDate, isLoading, error } =
+        useInitialMatchDate(preferredDate)
+
+    const selectedDate = initialDate || getTodayDate()
+
+    useEffect(() => {
+        if (isLoading) return
+
+        saveMatchDate(selectedDate)
+
+        if (searchParams.get('date') !== selectedDate) {
+            const nextParams = new URLSearchParams(searchParams)
+            nextParams.set('date', selectedDate)
+
+            setSearchParams(nextParams, { replace: true })
+        }
+    }, [selectedDate, isLoading, searchParams, setSearchParams])
+
+    function handleDateChange(date) {
+        if (!isValidCalendarDate(date)) return
+        if (date === selectedDate) return
+
+        saveMatchDate(date)
+
+        const nextParams = new URLSearchParams(searchParams)
+        nextParams.set('date', date)
+
+        setSearchParams(nextParams)
+    }
 
     return (
         <>
@@ -15,6 +61,7 @@ function MatchesPage() {
                 {isLoading ? (
                     <section className="matches">
                         <h2>Matches</h2>
+
                         <p className="matches__message" role="status">
                             Finding the next scheduled match...
                         </p>
@@ -27,7 +74,10 @@ function MatchesPage() {
                             </p>
                         )}
 
-                        <MatchesList initialDate={initialDate || getTodayDate()} />
+                        <MatchesList
+                            selectedDate={selectedDate}
+                            onDateChange={handleDateChange}
+                        />
                     </div>
                 )}
 
