@@ -1,12 +1,9 @@
-import { useState } from 'react'
 import { useMatches } from '../../hooks/useMatches'
 import MatchWeekPicker from './MatchWeekPicker'
 import MatchCard from './MatchCard'
 import '../../styles/matches/MatchesList.css'
 
-function MatchesList({ initialDate }) {
-    const [selectedDate, setSelectedDate] = useState(initialDate)
-
+function MatchesList({ selectedDate, onDateChange }) {
     const { matches, isLoading, error } = useMatches({
         dateFrom: selectedDate,
         dateTo: selectedDate,
@@ -23,7 +20,7 @@ function MatchesList({ initialDate }) {
 
             <MatchWeekPicker
                 selectedDate={selectedDate}
-                onDateChange={setSelectedDate}
+                onDateChange={onDateChange}
             />
 
             {isLoading ? (
