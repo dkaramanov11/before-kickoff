@@ -1,5 +1,5 @@
 import { useMatchPrediction } from '../../../hooks/matches/useMatchPrediction.js'
-import '../../../styles/matches/MatchPrediction.css'
+import '../../../styles/matches/prediction/MatchPrediction.css'
 
 function formatProbability(value) {
     return `${(value * 100).toFixed(1)}%`

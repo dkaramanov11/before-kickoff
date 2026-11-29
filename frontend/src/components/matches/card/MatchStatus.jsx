@@ -1,5 +1,5 @@
 import { getMatchStatus } from '../../../utils/matchStatus.js'
-import '../../../styles/matches/MatchStatus.css'
+import '../../../styles/matches/card/MatchStatus.css'
 
 function MatchStatus({ status }) {
     const { label, appearance } = getMatchStatus(status)

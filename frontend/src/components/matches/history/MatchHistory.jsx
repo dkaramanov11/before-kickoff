@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useMatchHistory } from '../../../hooks/matches/useMatchHistory.js'
 import MatchForm from './MatchForm.jsx'
 import MatchHistoryList from './MatchHistoryList.jsx'
-import '../../../styles/matches/MatchHistory.css'
+import '../../../styles/matches/history/MatchHistory.css'
 
 function MatchHistory({ match }) {
     const [selectedView, setSelectedView] = useState('home')

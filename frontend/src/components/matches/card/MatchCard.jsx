@@ -5,7 +5,7 @@ import {
     formatMatchDateTime,
     formatKickoffTime,
 } from '../../../utils/dateTime.js'
-import '../../../styles/matches/MatchCard.css'
+import '../../../styles/matches/card/MatchCard.css'
 
 function MatchCard({ match }) {
     const isUpcoming =

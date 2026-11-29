@@ -9,7 +9,7 @@ import {
     formatMatchDateTime,
     formatKickoffTime,
 } from '../utils/dateTime'
-import '../styles/matches/MatchDetails.css'
+import '../styles/matches/details/MatchDetails.css'
 
 function MatchDetailsPage() {
     const { id } = useParams()
