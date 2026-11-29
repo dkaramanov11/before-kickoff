@@ -1,4 +1,4 @@
-import { useTeamMatches } from '../../hooks/useTeamMatches'
+import { useTeamMatches } from '../../hooks/teams/useTeamMatches.js'
 import TeamForm from './TeamForm'
 import MatchCard from '../matches/MatchCard'
 import '../../styles/teams/TeamMatches.css'

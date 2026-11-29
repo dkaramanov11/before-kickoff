@@ -1,4 +1,4 @@
-import { useTeams } from '../../hooks/useTeams'
+import { useTeams } from '../../hooks/teams/useTeams.js'
 import '../../styles/teams/TeamsList.css'
 
 function TeamsList() {

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { getMatches } from '../api/matchesApi'
+import { getMatches } from '../../api/matchesApi.js'
 import {
     getDateInSkopje,
     getTodayDate,
     isValidCalendarDate,
-} from '../utils/calendar'
+} from '../../utils/calendar.js'
 
 export function useInitialMatchDate(preferredDate = null) {
     const hasPreferredDate = isValidCalendarDate(preferredDate)

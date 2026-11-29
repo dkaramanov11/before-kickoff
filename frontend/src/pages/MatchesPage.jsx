@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/layout/PageHeader'
 import MatchesList from '../components/matches/MatchesList'
 import StandingsTable from '../components/standings/StandingsTable'
-import { useInitialMatchDate } from '../hooks/useInitialMatchDate'
+import { useInitialMatchDate } from '../hooks/matches/useInitialMatchDate.js'
 import {
     getTodayDate,
     isValidCalendarDate,

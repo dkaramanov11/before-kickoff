@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { useMatchDetails } from '../hooks/useMatchDetails'
+import { useMatchDetails } from '../hooks/matches/useMatchDetails.js'
 import MatchHistory from '../components/matches/MatchHistory'
 import MatchStatus from '../components/matches/MatchStatus'
 import StandingsTable from '../components/standings/StandingsTable'

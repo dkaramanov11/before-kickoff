@@ -1,4 +1,4 @@
-import { useMatches } from '../../hooks/useMatches'
+import { useMatches } from '../../hooks/matches/useMatches.js'
 import MatchWeekPicker from './MatchWeekPicker'
 import MatchCard from './MatchCard'
 import '../../styles/matches/MatchesList.css'

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getPremierLeagueStandings } from '../api/standingsApi'
+import { getPremierLeagueStandings } from '../../api/standingsApi.js'
 
 export function useStandings() {
     const [data, setData] = useState(null)

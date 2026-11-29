@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useTeams } from '../../hooks/useTeams'
+import { useTeams } from '../../hooks/teams/useTeams.js'
 import '../../styles/matches/MatchFilters.css'
 
 const emptyFilters = {

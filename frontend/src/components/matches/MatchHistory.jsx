@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useMatchHistory } from '../../hooks/useMatchHistory'
+import { useMatchHistory } from '../../hooks/matches/useMatchHistory.js'
 import MatchForm from './MatchForm'
 import MatchHistoryList from './MatchHistoryList'
 import '../../styles/matches/MatchHistory.css'

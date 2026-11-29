@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getMatchPrediction } from '../api/matchesApi'
+import { getMatchPrediction } from '../../api/matchesApi.js'
 
 function getErrorMessage(status) {
     if (status === 400) {

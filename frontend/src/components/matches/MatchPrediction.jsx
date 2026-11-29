@@ -1,4 +1,4 @@
-import { useMatchPrediction } from '../../hooks/useMatchPrediction'
+import { useMatchPrediction } from '../../hooks/matches/useMatchPrediction.js'
 import '../../styles/matches/MatchPrediction.css'
 
 function formatProbability(value) {
