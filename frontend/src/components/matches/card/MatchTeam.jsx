@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import TeamCrest from '../teams/TeamCrest'
-import '../../styles/matches/MatchTeam.css'
+import TeamCrest from '../../teams/TeamCrest.jsx'
+import '../../../styles/matches/MatchTeam.css'
 
 function MatchTeam({ team, isAway = false }) {
     const teamName = team.shortName ?? team.name

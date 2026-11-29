@@ -1,4 +1,4 @@
-import MatchCard from './MatchCard'
+import MatchCard from '../card/MatchCard.jsx'
 
 function MatchHistoryList({ matches, emptyMessage }) {
     if (matches.length === 0) {

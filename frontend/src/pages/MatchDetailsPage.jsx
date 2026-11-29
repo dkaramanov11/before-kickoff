@@ -1,10 +1,10 @@
 import { Link, useParams } from 'react-router-dom'
 import { useMatchDetails } from '../hooks/matches/useMatchDetails.js'
-import MatchHistory from '../components/matches/MatchHistory'
-import MatchStatus from '../components/matches/MatchStatus'
+import MatchHistory from '../components/matches/history/MatchHistory.jsx'
+import MatchStatus from '../components/matches/card/MatchStatus.jsx'
 import StandingsTable from '../components/standings/StandingsTable'
 import TeamCrest from '../components/teams/TeamCrest'
-import MatchPrediction from '../components/matches/MatchPrediction'
+import MatchPrediction from '../components/matches/prediction/MatchPrediction.jsx'
 import {
     formatMatchDateTime,
     formatKickoffTime,

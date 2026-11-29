@@ -4,8 +4,8 @@ import {
     getTodayDate,
     getWeekDays,
     getWeekStart,
-} from '../../utils/calendar'
-import '../../styles/matches/MatchWeekPicker.css'
+} from '../../../utils/calendar.js'
+import '../../../styles/matches/MatchWeekPicker.css'
 
 function MatchWeekPicker({ selectedDate, onDateChange }) {
     const today = getTodayDate()

@@ -1,7 +1,7 @@
-import { useMatches } from '../../hooks/matches/useMatches.js'
-import MatchWeekPicker from './MatchWeekPicker'
-import MatchCard from './MatchCard'
-import '../../styles/matches/MatchesList.css'
+import { useMatches } from '../../../hooks/matches/useMatches.js'
+import MatchWeekPicker from './MatchWeekPicker.jsx'
+import MatchCard from '../card/MatchCard.jsx'
+import '../../../styles/matches/MatchesList.css'
 
 function MatchesList({ selectedDate, onDateChange }) {
     const { matches, isLoading, error } = useMatches({

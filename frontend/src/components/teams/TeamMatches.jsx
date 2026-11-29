@@ -1,6 +1,6 @@
 import { useTeamMatches } from '../../hooks/teams/useTeamMatches.js'
 import TeamForm from './TeamForm'
-import MatchCard from '../matches/MatchCard'
+import MatchCard from '../matches/card/MatchCard.jsx'
 import '../../styles/teams/TeamMatches.css'
 
 function MatchesSection({ title, matches, emptyMessage }) {
