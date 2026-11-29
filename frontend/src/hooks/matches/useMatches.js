@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getMatches } from '../api/matchesApi'
+import { getMatches } from '../../api/matchesApi.js'
 
 export function useMatches({
                                teamId = '',

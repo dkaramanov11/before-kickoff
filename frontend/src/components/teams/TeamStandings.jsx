@@ -1,4 +1,4 @@
-import { useStandings } from '../../hooks/useStandings'
+import { useStandings } from '../../hooks/standings/useStandings.js'
 import { formatMatchDateTime } from '../../utils/dateTime'
 import '../../styles/teams/TeamStandings.css'
 

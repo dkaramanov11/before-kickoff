@@ -1,38 +1,39 @@
-import { useEffect, useState } from 'react'
-import { getMatchById } from '../api/matchesApi'
+import { useCallback, useEffect, useState } from 'react'
+import { getMatchHistory } from '../../api/matchesApi.js'
 
 function getErrorMessage(status) {
-    if (status === 404) {
-        return 'Match not found.'
-    }
-
     if (status === 400) {
         return 'Invalid match ID.'
     }
 
-    return 'Unable to load match details. Please try again later.'
+    if (status === 404) {
+        return 'Match not found.'
+    }
+
+    return 'Unable to load match history. Please try again.'
 }
 
-export function useMatchDetails(id) {
-    const [match, setMatch] = useState(null)
+export function useMatchHistory(id) {
+    const [history, setHistory] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState(null)
+    const [requestVersion, setRequestVersion] = useState(0)
 
     useEffect(() => {
         const controller = new AbortController()
 
-        async function loadMatch() {
+        async function loadHistory() {
             setIsLoading(true)
             setError(null)
-            setMatch(null)
+            setHistory(null)
 
             try {
-                const data = await getMatchById(id, {
+                const response = await getMatchHistory(id, {
                     signal: controller.signal,
                 })
 
                 if (!controller.signal.aborted) {
-                    setMatch(data)
+                    setHistory(response)
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
@@ -45,10 +46,19 @@ export function useMatchDetails(id) {
             }
         }
 
-        loadMatch()
+        loadHistory()
 
         return () => controller.abort()
-    }, [id])
+    }, [id, requestVersion])
 
-    return { match, isLoading, error }
+    const retry = useCallback(() => {
+        setRequestVersion((current) => current + 1)
+    }, [])
+
+    return {
+        history,
+        isLoading,
+        error,
+        retry,
+    }
 }

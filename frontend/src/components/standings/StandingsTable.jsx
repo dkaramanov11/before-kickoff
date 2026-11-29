@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useStandings } from '../../hooks/useStandings'
+import { useStandings } from '../../hooks/standings/useStandings.js'
 import { formatMatchDateTime } from '../../utils/dateTime'
 import '../../styles/standings/StandingsTable.css'
 import { Link } from 'react-router-dom'

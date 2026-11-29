@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
-import MatchTeam from './MatchTeam'
-import MatchStatus from './MatchStatus'
+import MatchTeam from './MatchTeam.jsx'
+import MatchStatus from './MatchStatus.jsx'
 import {
     formatMatchDateTime,
     formatKickoffTime,
-} from '../../utils/dateTime'
-import '../../styles/matches/MatchCard.css'
+} from '../../../utils/dateTime.js'
+import '../../../styles/matches/card/MatchCard.css'
 
 function MatchCard({ match }) {
     const isUpcoming =

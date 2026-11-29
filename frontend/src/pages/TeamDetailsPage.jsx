@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { useTeamDetails } from '../hooks/useTeamDetails'
+import { useTeamDetails } from '../hooks/teams/useTeamDetails.js'
 import TeamCrest from '../components/teams/TeamCrest'
 import '../styles/teams/TeamDetails.css'
 import TeamMatches from '../components/teams/TeamMatches'

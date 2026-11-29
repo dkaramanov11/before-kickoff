@@ -1,5 +1,5 @@
-import TeamForm from '../teams/TeamForm'
-import '../../styles/matches/MatchForm.css'
+import TeamForm from '../../teams/TeamForm.jsx'
+import '../../../styles/matches/history/MatchForm.css'
 
 function MatchForm({ match, history }) {
     return (

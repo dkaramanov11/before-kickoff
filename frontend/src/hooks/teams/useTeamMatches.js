@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getMatchHistory } from '../api/matchesApi'
+import { getTeamMatches } from '../../api/teamsApi.js'
 
 function getErrorMessage(status) {
     if (status === 400) {
-        return 'Invalid match ID.'
+        return 'Invalid team ID.'
     }
 
     if (status === 404) {
-        return 'Match not found.'
+        return 'Team not found.'
     }
 
-    return 'Unable to load match history. Please try again.'
+    return 'Unable to load team matches. Please try again.'
 }
 
-export function useMatchHistory(id) {
-    const [history, setHistory] = useState(null)
+export function useTeamMatches(id) {
+    const [data, setData] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState(null)
     const [requestVersion, setRequestVersion] = useState(0)
@@ -22,18 +22,18 @@ export function useMatchHistory(id) {
     useEffect(() => {
         const controller = new AbortController()
 
-        async function loadHistory() {
-            setIsLoading(true)
+        async function loadMatches() {
+            setData(null)
             setError(null)
-            setHistory(null)
+            setIsLoading(true)
 
             try {
-                const response = await getMatchHistory(id, {
+                const response = await getTeamMatches(id, {
                     signal: controller.signal,
                 })
 
                 if (!controller.signal.aborted) {
-                    setHistory(response)
+                    setData(response)
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
@@ -46,7 +46,7 @@ export function useMatchHistory(id) {
             }
         }
 
-        loadHistory()
+        loadMatches()
 
         return () => controller.abort()
     }, [id, requestVersion])
@@ -56,7 +56,7 @@ export function useMatchHistory(id) {
     }, [])
 
     return {
-        history,
+        data,
         isLoading,
         error,
         retry,

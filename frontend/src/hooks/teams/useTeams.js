@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getTeams } from '../api/teamsApi'
+import { getTeams } from '../../api/teamsApi.js'
 
 export function useTeams() {
   const [teams, setTeams] = useState([])

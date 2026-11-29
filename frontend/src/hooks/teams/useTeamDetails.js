@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getTeamMatches } from '../api/teamsApi'
+import { getTeamById } from '../../api/teamsApi.js'
 
 function getErrorMessage(status) {
     if (status === 400) {
@@ -10,11 +10,11 @@ function getErrorMessage(status) {
         return 'Team not found.'
     }
 
-    return 'Unable to load team matches. Please try again.'
+    return 'Unable to load team details. Please try again.'
 }
 
-export function useTeamMatches(id) {
-    const [data, setData] = useState(null)
+export function useTeamDetails(id) {
+    const [team, setTeam] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState(null)
     const [requestVersion, setRequestVersion] = useState(0)
@@ -22,18 +22,18 @@ export function useTeamMatches(id) {
     useEffect(() => {
         const controller = new AbortController()
 
-        async function loadMatches() {
-            setData(null)
+        async function loadTeam() {
+            setTeam(null)
             setError(null)
             setIsLoading(true)
 
             try {
-                const response = await getTeamMatches(id, {
+                const response = await getTeamById(id, {
                     signal: controller.signal,
                 })
 
                 if (!controller.signal.aborted) {
-                    setData(response)
+                    setTeam(response)
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
@@ -46,7 +46,7 @@ export function useTeamMatches(id) {
             }
         }
 
-        loadMatches()
+        loadTeam()
 
         return () => controller.abort()
     }, [id, requestVersion])
@@ -56,7 +56,7 @@ export function useTeamMatches(id) {
     }, [])
 
     return {
-        data,
+        team,
         isLoading,
         error,
         retry,
