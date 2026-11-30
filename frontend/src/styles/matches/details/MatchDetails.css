@@ -77,10 +77,6 @@
     color: var(--color-text-muted);
 }
 
-.match-details__team .team-crest {
-    width: 72px;
-    height: 72px;
-}
 
 @media (max-width: 600px) {
     .match-details__card {
@@ -90,11 +86,7 @@
     .match-details__fixture {
         gap: 12px;
     }
-
-    .match-details__team .team-crest {
-        width: 48px;
-        height: 48px;
-    }
+    
 }
 .match-details {
     min-width: 0;

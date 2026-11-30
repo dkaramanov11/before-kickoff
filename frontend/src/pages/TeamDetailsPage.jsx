@@ -47,7 +47,7 @@ function TeamDetailsContent({ id }) {
             ) : team ? (
                 <>
                     <header className="team-details__header">
-                        <TeamCrest url={team.crestUrl} />
+                        <TeamCrest url={team.crestUrl} size="team-details" />
 
                         <div className="team-details__identity">
                             <h1 id="team-details-heading">

@@ -92,30 +92,6 @@
     min-width: 110px;
 }
 
-.standings__crest {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-}
-
-.standings__crest img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.standings__crest-placeholder {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-small);
-    color: var(--color-text-muted);
-}
-
 .standings__goals {
     white-space: nowrap;
 }
