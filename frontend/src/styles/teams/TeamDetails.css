@@ -29,11 +29,6 @@
     background-color: var(--color-surface);
 }
 
-.team-details__header .team-crest {
-    width: 80px;
-    height: 80px;
-}
-
 .team-details__identity {
     min-width: 0;
 }
@@ -87,11 +82,6 @@
     .team-details__header {
         gap: 16px;
         padding: 20px 16px;
-    }
-
-    .team-details__header .team-crest {
-        width: 56px;
-        height: 56px;
     }
 
     .team-details__panel {

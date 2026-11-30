@@ -56,7 +56,10 @@ function MatchDetailsPage() {
                                     className="match-details__team-link"
                                     to={`/teams/${match.homeTeam.id}`}
                                 >
-                                    <TeamCrest url={match.homeTeam.crestUrl} />
+                                    <TeamCrest
+                                        url={match.homeTeam.crestUrl}
+                                        size="match-details"
+                                    />
 
                                     <h2>
                                         {match.homeTeam.shortName ?? match.homeTeam.name}
@@ -75,7 +78,10 @@ function MatchDetailsPage() {
                                     className="match-details__team-link"
                                     to={`/teams/${match.awayTeam.id}`}
                                 >
-                                    <TeamCrest url={match.awayTeam.crestUrl} />
+                                    <TeamCrest
+                                        url={match.awayTeam.crestUrl}
+                                        size="match-details"
+                                    />
 
                                     <h2>
                                         {match.awayTeam.shortName ?? match.awayTeam.name}

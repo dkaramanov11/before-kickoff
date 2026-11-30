@@ -1,27 +1,8 @@
-import { useState } from 'react'
+import TeamCrest from '../teams/TeamCrest'
 import { useStandings } from '../../hooks/standings/useStandings.js'
 import { formatMatchDateTime } from '../../utils/dateTime'
 import '../../styles/standings/StandingsTable.css'
 import { Link } from 'react-router-dom'
-
-function TeamCrest({ url }) {
-    const [failedUrl, setFailedUrl] = useState(null)
-
-    return (
-        <span className="standings__crest" aria-hidden="true">
-            {url && failedUrl !== url ? (
-                <img
-                    src={url}
-                    alt=""
-                    loading="lazy"
-                    onError={() => setFailedUrl(url)}
-                />
-            ) : (
-                <span className="standings__crest-placeholder">—</span>
-            )}
-        </span>
-    )
-}
 
 function StandingsTable({
                             homeTeamId,
@@ -142,6 +123,7 @@ function StandingsTable({
                                             >
                                                 <TeamCrest
                                                     url={entry.team.crestUrl}
+                                                    size="table"
                                                 />
 
                                                 <div className="standings__team-info">
