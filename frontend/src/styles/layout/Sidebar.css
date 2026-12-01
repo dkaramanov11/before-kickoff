@@ -51,6 +51,7 @@
     border-radius: var(--radius-small);
     font-size: 15px;
     text-decoration: none;
+    color: var(--color-text);
 }
 
 .sidebar__link--active {
@@ -89,7 +90,14 @@
     color: var(--color-text-muted);
     font-size: 13px;
 }
+a.sidebar__link:hover {
+    background-color: var(--color-surface-hover);
+}
 
+.sidebar__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
 @media (max-width: 900px) {
     .sidebar {
         position: static;
