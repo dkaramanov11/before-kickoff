@@ -1,0 +1,62 @@
+.team-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    min-width: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    text-decoration: none;
+    transition:
+            background-color 0.2s,
+            border-color 0.2s;
+}
+
+.team-card:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-hover);
+}
+
+.team-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.team-card__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.team-card__name {
+    margin: 0;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.team-card__full-name {
+    margin: 6px 0 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.team-card__arrow {
+    flex-shrink: 0;
+    color: var(--color-accent);
+    font-size: 20px;
+}
+
+@media (max-width: 600px) {
+    .team-card {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .team-card__name {
+        font-size: 16px;
+    }
+}
