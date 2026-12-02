@@ -4,6 +4,7 @@ import MatchesPage from './pages/MatchesPage'
 import './styles/App.css'
 import MatchDetailsPage from './pages/MatchDetailsPage'
 import TeamDetailsPage from './pages/TeamDetailsPage'
+import TeamsPage from './pages/TeamsPage'
 
 function App() {
     return (
@@ -16,6 +17,7 @@ function App() {
                         <Route path="/" element={<MatchesPage />} />
                         <Route path="/matches/:id" element={<MatchDetailsPage />} />
                         <Route path="/teams/:id" element={<TeamDetailsPage />} />
+                        <Route path="/teams" element={<TeamsPage />} />
                         <Route
                             path="*"
                             element={
