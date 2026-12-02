@@ -1,13 +1,10 @@
-import { Link, useMatch } from 'react-router-dom'
+import { Link, NavLink, useMatch } from 'react-router-dom'
 import '../../styles/layout/Sidebar.css'
 
 function Sidebar() {
     const isMatchesPage = useMatch('/')
     const isMatchDetailsPage = useMatch('/matches/:id')
-
-    const isMatchesActive = Boolean(
-        isMatchesPage || isMatchDetailsPage
-    )
+    const isMatchesActive = Boolean(isMatchesPage || isMatchDetailsPage)
 
     return (
         <aside className="sidebar">
@@ -23,10 +20,7 @@ function Sidebar() {
                 </span>
             </div>
 
-            <nav
-                className="sidebar__navigation"
-                aria-label="Main navigation"
-            >
+            <nav className="sidebar__navigation" aria-label="Main navigation">
                 <Link
                     className={
                         isMatchesActive
@@ -44,6 +38,17 @@ function Sidebar() {
                 >
                     Matches
                 </Link>
+
+                <NavLink
+                    to="/teams"
+                    className={({ isActive }) =>
+                        isActive
+                            ? 'sidebar__link sidebar__link--active'
+                            : 'sidebar__link'
+                    }
+                >
+                    Teams
+                </NavLink>
 
                 <span className="sidebar__link sidebar__link--disabled">
                     Predictions
