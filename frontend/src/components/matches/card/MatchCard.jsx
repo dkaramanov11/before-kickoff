@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import MatchTeam from './MatchTeam.jsx'
 import MatchStatus from './MatchStatus.jsx'
 import {
@@ -8,6 +8,12 @@ import {
 import '../../../styles/matches/card/MatchCard.css'
 
 function MatchCard({ match }) {
+    const location = useLocation()
+
+    const navigationState = {
+        from: `${location.pathname}${location.search}${location.hash}`,
+    }
+
     const isUpcoming =
         match.status === 'SCHEDULED' || match.status === 'TIMED'
 
@@ -40,6 +46,7 @@ function MatchCard({ match }) {
                 <Link
                     className="match-card__result"
                     to={matchPath}
+                    state={navigationState}
                     aria-label={`${homeName} vs ${awayName}, ${result}, match details`}
                 >
                     {result}
@@ -58,6 +65,7 @@ function MatchCard({ match }) {
                 <Link
                     className="match-card__details"
                     to={matchPath}
+                    state={navigationState}
                     aria-label={`View details for ${homeName} vs ${awayName}`}
                 >
                     View details <span aria-hidden="true">→</span>

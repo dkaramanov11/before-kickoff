@@ -5,10 +5,12 @@ import './styles/App.css'
 import MatchDetailsPage from './pages/MatchDetailsPage'
 import TeamDetailsPage from './pages/TeamDetailsPage'
 import TeamsPage from './pages/TeamsPage'
+import ScrollToTop from './components/layout/ScrollToTop'
 
 function App() {
     return (
         <BrowserRouter>
+            <ScrollToTop />
             <div className="app-layout">
                 <Sidebar />
 
