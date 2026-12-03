@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { useMatchDetails } from '../hooks/matches/useMatchDetails.js'
 import MatchHistory from '../components/matches/history/MatchHistory.jsx'
 import MatchStatus from '../components/matches/card/MatchStatus.jsx'
@@ -13,7 +13,27 @@ import '../styles/matches/details/MatchDetails.css'
 
 function MatchDetailsPage() {
     const { id } = useParams()
+    const location = useLocation()
     const { match, isLoading, error } = useMatchDetails(id)
+
+    const from = location.state?.from
+
+    const hasReturnPath =
+        typeof from === 'string' &&
+        /^\/(?:\?[^#]*)?(?:#.*)?$/.test(from) ||
+        typeof from === 'string' &&
+        /^\/(?:teams|matches)\/[1-9]\d*(?:\?[^#]*)?(?:#.*)?$/.test(from) ||
+        from === '/teams'
+
+    const backPath = hasReturnPath ? from : '/'
+
+    const backLabel = backPath.startsWith('/teams/')
+        ? 'Back to team'
+        : backPath.startsWith('/matches/')
+            ? 'Back to previous match'
+            : backPath === '/teams'
+                ? 'Back to teams'
+                : 'Back to matches'
 
     const isUpcoming =
         match?.status === 'SCHEDULED' || match?.status === 'TIMED'
@@ -33,8 +53,8 @@ function MatchDetailsPage() {
 
     return (
         <section className="match-details" aria-busy={isLoading}>
-            <Link className="match-details__back" to="/">
-                ← Back to matches
+            <Link className="match-details__back" to={backPath}>
+                ← {backLabel}
             </Link>
 
             <h1>Match details</h1>
