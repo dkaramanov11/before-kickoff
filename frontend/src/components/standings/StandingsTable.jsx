@@ -1,32 +1,74 @@
+import { useId } from 'react'
+import { Link } from 'react-router-dom'
 import TeamCrest from '../teams/TeamCrest'
 import { useStandings } from '../../hooks/standings/useStandings.js'
 import { formatMatchDateTime } from '../../utils/dateTime'
 import '../../styles/standings/StandingsTable.css'
-import { Link } from 'react-router-dom'
 
 function StandingsTable({
                             homeTeamId,
                             awayTeamId,
+                            highlightedTeamId,
                             title = 'League table',
+                            standings,
                         }) {
+    const props = {
+        homeTeamId,
+        awayTeamId,
+        highlightedTeamId,
+        title,
+    }
+
+    if (standings) {
+        return (
+            <StandingsTableContent
+                {...props}
+                standings={standings}
+            />
+        )
+    }
+
+    return <LoadedStandingsTable {...props} />
+}
+
+function LoadedStandingsTable(props) {
+    const standings = useStandings()
+
+    return (
+        <StandingsTableContent
+            {...props}
+            standings={standings}
+        />
+    )
+}
+
+function StandingsTableContent({
+                                   homeTeamId,
+                                   awayTeamId,
+                                   highlightedTeamId,
+                                   title,
+                                   standings,
+                               }) {
+    const headingId = useId()
+
     const {
         data,
         isLoading,
         error,
         isUnavailable,
         retry,
-    } = useStandings()
+    } = standings
 
     const hasStandings = data && data.standings.length > 0
 
     return (
         <section
             className="standings"
-            aria-labelledby="standings-heading"
+            aria-labelledby={headingId}
             aria-busy={isLoading}
         >
             <header className="standings__header">
-                <h2 id="standings-heading">{title}</h2>
+                <h2 id={headingId}>{title}</h2>
 
                 {data && (
                     <p>
@@ -72,21 +114,25 @@ function StandingsTable({
                                 <th scope="col" aria-label="Position">
                                     #
                                 </th>
+
                                 <th
                                     scope="col"
                                     className="standings__team-heading"
                                 >
                                     Team
                                 </th>
+
                                 <th scope="col" aria-label="Played games">
                                     P
                                 </th>
+
                                 <th
                                     scope="col"
                                     aria-label="Goals for and against"
                                 >
                                     G
                                 </th>
+
                                 <th scope="col" aria-label="Points">
                                     Pts
                                 </th>
@@ -102,11 +148,17 @@ function StandingsTable({
                                             ? 'Away'
                                             : null
 
+                                const isSelectedTeam =
+                                    entry.team.id === highlightedTeamId
+
+                                const isHighlighted =
+                                    role !== null || isSelectedTeam
+
                                 return (
                                     <tr
                                         key={entry.team.id}
                                         className={
-                                            role
+                                            isHighlighted
                                                 ? 'standings__row--highlighted'
                                                 : undefined
                                         }
@@ -132,9 +184,9 @@ function StandingsTable({
                                                                 entry.team.name}
                                                         </span>
 
-                                                    {role && (
+                                                    {(role || isSelectedTeam) && (
                                                         <span className="standings__team-role">
-                                                                {role}
+                                                                {role ?? 'Selected team'}
                                                             </span>
                                                     )}
                                                 </div>
@@ -158,7 +210,7 @@ function StandingsTable({
                     </div>
 
                     <p className="standings__updated">
-                        Last imported:{' '}
+                        Latest saved standings. Last imported:{' '}
                         <time dateTime={data.lastSyncedAt}>
                             {formatMatchDateTime(data.lastSyncedAt)}
                         </time>
