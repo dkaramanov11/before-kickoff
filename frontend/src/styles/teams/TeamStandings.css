@@ -1,6 +1,5 @@
 .team-standings {
     min-width: 0;
-    margin-top: 24px;
     padding: 24px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
@@ -8,18 +7,18 @@
 }
 
 .team-standings__header {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .team-standings__header h2 {
-    margin: 0;
+    margin: 0 0 8px;
     font-size: 22px;
 }
 
 .team-standings__header p {
-    margin: 8px 0 0;
+    margin: 0;
     color: var(--color-text-muted);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .team-standings__statistics {
@@ -31,7 +30,7 @@
 
 .team-standings__stat {
     min-width: 0;
-    padding: 16px 12px;
+    padding: 20px 12px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-small);
     background-color: var(--color-background);
@@ -40,30 +39,30 @@
 
 .team-standings__stat dt {
     color: var(--color-text-muted);
-    font-size: 12px;
-    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .team-standings__stat dd {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     color: var(--color-accent);
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 
 .team-standings__message {
-    margin: 0;
+    margin: 0 0 16px;
     color: var(--color-text-muted);
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 .team-standings__updated {
-    margin: 20px 0 0;
+    margin: 24px 0 0;
     padding-top: 16px;
     border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -74,5 +73,13 @@
 
     .team-standings__statistics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .team-standings__stat {
+        padding: 16px 10px;
+    }
+
+    .team-standings__stat dd {
+        font-size: 24px;
     }
 }

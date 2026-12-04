@@ -77,6 +77,53 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
+.team-details__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+}
+
+.team-details__overview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.team-details__identity {
+    min-width: 0;
+}
+
+.team-details__identity h1 {
+    overflow-wrap: anywhere;
+}
+
+.team-details__form {
+    min-width: 0;
+    padding-left: 32px;
+    border-left: 1px solid var(--color-border);
+}
+
+.team-details__form h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .team-details__overview {
+        gap: 16px;
+    }
+
+    .team-details__form {
+        width: 100%;
+        padding-top: 20px;
+        padding-left: 0;
+        border-top: 1px solid var(--color-border);
+        border-left: none;
+    }
+}
 
 @media (max-width: 600px) {
     .team-details__header {
@@ -86,5 +133,56 @@
 
     .team-details__panel {
         padding: 16px;
+    }
+}
+
+.team-details__standing-summary {
+    min-width: 0;
+}
+
+.team-details__highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(100px, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.team-details__highlight {
+    padding: 16px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background-color: var(--color-background);
+    text-align: center;
+}
+
+.team-details__highlight dt {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.team-details__highlight dd {
+    margin: 8px 0 0;
+    color: var(--color-accent);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    .team-details__standing-summary {
+        width: 100%;
+    }
+
+    .team-details__highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .team-details__highlight {
+        padding: 16px;
+    }
+
+    .team-details__highlight dd {
+        font-size: 30px;
     }
 }
