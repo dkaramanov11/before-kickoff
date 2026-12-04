@@ -1,32 +1,37 @@
-import { useStandings } from '../../hooks/standings/useStandings.js'
+import { useId } from 'react'
 import { formatMatchDateTime } from '../../utils/dateTime'
 import '../../styles/teams/TeamStandings.css'
 
-function TeamStandings({ teamId }) {
+function TeamStandings({ teamId, standings }) {
+    const headingId = useId()
+
     const {
         data,
         isLoading,
         error,
         isUnavailable,
         retry,
-    } = useStandings()
+    } = standings
 
     const entry = data?.standings.find(
-        (standing) => standing.team.id === teamId
+        (standing) => standing.team.id === teamId,
     )
 
     const statistics = entry
         ? [
-            { label: 'Position', value: entry.position },
             { label: 'Played', value: entry.playedGames },
             { label: 'Won', value: entry.won },
             { label: 'Drawn', value: entry.draw },
             { label: 'Lost', value: entry.lost },
+            { label: 'Goals scored', value: entry.goalsFor },
+            { label: 'Goals conceded', value: entry.goalsAgainst },
             {
-                label: 'Goals',
-                value: `${entry.goalsFor}:${entry.goalsAgainst}`,
+                label: 'Goal difference',
+                value:
+                    entry.goalDifference > 0
+                        ? `+${entry.goalDifference}`
+                        : entry.goalDifference,
             },
-            { label: 'Goal difference', value: entry.goalDifference },
             { label: 'Points', value: entry.points },
         ]
         : []
@@ -34,11 +39,11 @@ function TeamStandings({ teamId }) {
     return (
         <section
             className="team-standings"
-            aria-labelledby="team-standings-heading"
+            aria-labelledby={headingId}
             aria-busy={isLoading}
         >
             <header className="team-standings__header">
-                <h2 id="team-standings-heading">Current league standing</h2>
+                <h2 id={headingId}>Season statistics</h2>
 
                 {data && (
                     <p>
@@ -53,7 +58,7 @@ function TeamStandings({ teamId }) {
 
             {isLoading ? (
                 <p className="team-standings__message" role="status">
-                    Loading league standing...
+                    Loading season statistics...
                 </p>
             ) : error ? (
                 <div>
@@ -75,7 +80,7 @@ function TeamStandings({ teamId }) {
                 </p>
             ) : !entry ? (
                 <p className="team-standings__message">
-                    No current league standing is available for this team.
+                    No current season statistics are available for this team.
                 </p>
             ) : (
                 <>
@@ -92,7 +97,7 @@ function TeamStandings({ teamId }) {
                     </dl>
 
                     <p className="team-standings__updated">
-                        Latest saved standings. Last imported:{' '}
+                        Latest saved league standings. Last imported:{' '}
                         <time dateTime={data.lastSyncedAt}>
                             {formatMatchDateTime(data.lastSyncedAt)}
                         </time>
