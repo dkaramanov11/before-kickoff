@@ -1,38 +1,17 @@
 import TeamForm from '../../teams/TeamForm.jsx'
 import '../../../styles/matches/history/MatchForm.css'
 
-function MatchForm({ match, history }) {
+function MatchForm({ team, matches }) {
+    const teamName = team.shortName ?? team.name
+
     return (
-        <section
-            className="match-form"
-            aria-labelledby="match-form-heading"
+        <div
+            className="match-form-inline"
+            role="group"
+            aria-label={`${teamName} form before this match`}
         >
-            <h2 id="match-form-heading">Team form</h2>
-
-            <div className="match-form__teams">
-                <div>
-                    <h3>
-                        {match.homeTeam.shortName ?? match.homeTeam.name}
-                    </h3>
-
-                    <TeamForm
-                        matches={history.homeTeam.recentMatches}
-                        teamId={history.homeTeam.teamId}
-                    />
-                </div>
-
-                <div>
-                    <h3>
-                        {match.awayTeam.shortName ?? match.awayTeam.name}
-                    </h3>
-
-                    <TeamForm
-                        matches={history.awayTeam.recentMatches}
-                        teamId={history.awayTeam.teamId}
-                    />
-                </div>
-            </div>
-        </section>
+            <TeamForm matches={matches} teamId={team.id} />
+        </div>
     )
 }
 
