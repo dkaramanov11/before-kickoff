@@ -1,8 +1,9 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useMatchDetails } from '../hooks/matches/useMatchDetails.js'
+import { useMatchHistory } from '../hooks/matches/useMatchHistory.js'
 import MatchHistory from '../components/matches/history/MatchHistory.jsx'
+import MatchForm from '../components/matches/history/MatchForm.jsx'
 import MatchStatus from '../components/matches/card/MatchStatus.jsx'
-import StandingsTable from '../components/standings/StandingsTable'
 import TeamCrest from '../components/teams/TeamCrest'
 import MatchPrediction from '../components/matches/prediction/MatchPrediction.jsx'
 import {
@@ -11,19 +12,20 @@ import {
 } from '../utils/dateTime'
 import '../styles/matches/details/MatchDetails.css'
 
-function MatchDetailsPage() {
-    const { id } = useParams()
+function MatchDetailsContent({ id }) {
     const location = useLocation()
     const { match, isLoading, error } = useMatchDetails(id)
+    const matchHistory = useMatchHistory(id)
 
     const from = location.state?.from
 
     const hasReturnPath =
         typeof from === 'string' &&
-        /^\/(?:\?[^#]*)?(?:#.*)?$/.test(from) ||
-        typeof from === 'string' &&
-        /^\/(?:teams|matches)\/[1-9]\d*(?:\?[^#]*)?(?:#.*)?$/.test(from) ||
-        from === '/teams'
+        (
+            /^\/(?:\?[^#]*)?(?:#.*)?$/.test(from) ||
+            /^\/(?:teams|matches)\/[1-9]\d*(?:\?[^#]*)?(?:#.*)?$/.test(from) ||
+            from === '/teams'
+        )
 
     const backPath = hasReturnPath ? from : '/'
 
@@ -82,7 +84,8 @@ function MatchDetailsPage() {
                                     />
 
                                     <h2>
-                                        {match.homeTeam.shortName ?? match.homeTeam.name}
+                                        {match.homeTeam.shortName ??
+                                            match.homeTeam.name}
                                     </h2>
                                 </Link>
 
@@ -104,7 +107,8 @@ function MatchDetailsPage() {
                                     />
 
                                     <h2>
-                                        {match.awayTeam.shortName ?? match.awayTeam.name}
+                                        {match.awayTeam.shortName ??
+                                            match.awayTeam.name}
                                     </h2>
                                 </Link>
 
@@ -112,32 +116,83 @@ function MatchDetailsPage() {
                             </div>
                         </div>
 
-                        <div className="match-details__meta">
-                            <time dateTime={match.kickoffAt}>
-                                {formatMatchDateTime(match.kickoffAt)}
-                            </time>
+                        <div className="match-details__summary">
+                            {matchHistory.isLoading ? (
+                                <p
+                                    className="match-details__history-message"
+                                    role="status"
+                                >
+                                    Loading team form...
+                                </p>
+                            ) : matchHistory.error ? (
+                                <div className="match-details__history-message">
+                                    <p role="alert">
+                                        {matchHistory.error}
+                                    </p>
 
-                            {match.matchday != null && (
-                                <span>Matchday {match.matchday}</span>
+                                    <button
+                                        className="match-history__retry"
+                                        type="button"
+                                        onClick={matchHistory.retry}
+                                    >
+                                        Try again
+                                    </button>
+                                </div>
+                            ) : (
+                                <div className="match-details__form match-details__form--home">
+                                    <MatchForm
+                                        team={match.homeTeam}
+                                        matches={
+                                            matchHistory.history?.homeTeam
+                                                .recentMatches ?? []
+                                        }
+                                    />
+                                </div>
                             )}
+
+                            <div className="match-details__meta">
+                                <time dateTime={match.kickoffAt}>
+                                    {formatMatchDateTime(match.kickoffAt)}
+                                </time>
+
+                                {match.matchday != null && (
+                                    <span>Matchday {match.matchday}</span>
+                                )}
+                            </div>
+
+                            {!matchHistory.isLoading &&
+                                !matchHistory.error && (
+                                    <div className="match-details__form match-details__form--away">
+                                        <MatchForm
+                                            team={match.awayTeam}
+                                            matches={
+                                                matchHistory.history?.awayTeam
+                                                    .recentMatches ?? []
+                                            }
+                                        />
+                                    </div>
+                                )}
                         </div>
                     </div>
 
                     <MatchPrediction key={match.id} match={match} />
 
                     <div className="match-details__content">
-                        <MatchHistory key={match.id} match={match} />
-
-                        <StandingsTable
-                            title="Current standings"
-                            homeTeamId={match.homeTeam.id}
-                            awayTeamId={match.awayTeam.id}
+                        <MatchHistory
+                            match={match}
+                            matchHistory={matchHistory}
                         />
                     </div>
                 </>
             ) : null}
         </section>
     )
+}
+
+function MatchDetailsPage() {
+    const { id } = useParams()
+
+    return <MatchDetailsContent key={id} id={id} />
 }
 
 export default MatchDetailsPage
