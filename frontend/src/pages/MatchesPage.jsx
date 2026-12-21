@@ -17,7 +17,16 @@ import {
 function MatchesPage() {
     const [searchParams, setSearchParams] = useSearchParams()
     const [savedDate] = useState(getSavedMatchDate)
-    const activeView = searchParams.get('view') ?? 'overview'
+    const requestedView = searchParams.get('view')
+
+    const activeView = [
+        'overview',
+        'results',
+        'fixtures',
+        'standings',
+    ].includes(requestedView)
+        ? requestedView
+        : 'overview'
 
     const dateParam = searchParams.get('date')
 
@@ -63,10 +72,22 @@ function MatchesPage() {
             {activeView === 'standings' ? (
                 <StandingsTable />
             ) : (
-                <div className="app__content">
+                <div
+                    className={
+                        activeView === 'overview'
+                            ? 'app__content'
+                            : undefined
+                    }
+                >
                     {isLoading ? (
                         <section className="matches">
-                            <h2>Matches</h2>
+                            <h2>
+                                {activeView === 'results'
+                                    ? 'Results'
+                                    : activeView === 'fixtures'
+                                        ? 'Fixtures'
+                                        : 'Matches'}
+                            </h2>
 
                             <p className="matches__message" role="status">
                                 Finding the next scheduled match...
@@ -81,13 +102,15 @@ function MatchesPage() {
                             )}
 
                             <MatchesList
+                                key={activeView}
                                 selectedDate={selectedDate}
                                 onDateChange={handleDateChange}
+                                view={activeView}
                             />
                         </div>
                     )}
 
-                    <StandingsTable />
+                    {activeView === 'overview' && <StandingsTable />}
                 </div>
             )}
         </>
