@@ -4,6 +4,7 @@ import PageHeader from '../components/layout/PageHeader'
 import MatchesList from '../components/matches/list/MatchesList.jsx'
 import StandingsTable from '../components/standings/StandingsTable'
 import { useInitialMatchDate } from '../hooks/matches/useInitialMatchDate.js'
+import LeagueNavigation from '../components/layout/LeagueNavigation'
 import {
     getTodayDate,
     isValidCalendarDate,
@@ -56,6 +57,7 @@ function MatchesPage() {
     return (
         <>
             <PageHeader />
+            <LeagueNavigation />
 
             <div className="app__content">
                 {isLoading ? (
