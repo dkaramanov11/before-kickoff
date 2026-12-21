@@ -1,0 +1,52 @@
+.league-navigation {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.league-navigation__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 48px;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    border-bottom: 3px solid transparent;
+    color: var(--color-text-muted);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.league-navigation__link:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+}
+
+.league-navigation__link[aria-current='page'] {
+    border-bottom-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.league-navigation__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -5px;
+}
+
+@media (max-width: 600px) {
+    .league-navigation {
+        gap: 4px;
+        margin-bottom: 20px;
+    }
+
+    .league-navigation__link {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+}
