@@ -17,6 +17,7 @@ import {
 function MatchesPage() {
     const [searchParams, setSearchParams] = useSearchParams()
     const [savedDate] = useState(getSavedMatchDate)
+    const activeView = searchParams.get('view') ?? 'overview'
 
     const dateParam = searchParams.get('date')
 
@@ -59,32 +60,36 @@ function MatchesPage() {
             <PageHeader />
             <LeagueNavigation />
 
-            <div className="app__content">
-                {isLoading ? (
-                    <section className="matches">
-                        <h2>Matches</h2>
-
-                        <p className="matches__message" role="status">
-                            Finding the next scheduled match...
-                        </p>
-                    </section>
-                ) : (
-                    <div>
-                        {error && (
-                            <p role="status">
-                                {error} Showing today instead.
-                            </p>
-                        )}
-
-                        <MatchesList
-                            selectedDate={selectedDate}
-                            onDateChange={handleDateChange}
-                        />
-                    </div>
-                )}
-
+            {activeView === 'standings' ? (
                 <StandingsTable />
-            </div>
+            ) : (
+                <div className="app__content">
+                    {isLoading ? (
+                        <section className="matches">
+                            <h2>Matches</h2>
+
+                            <p className="matches__message" role="status">
+                                Finding the next scheduled match...
+                            </p>
+                        </section>
+                    ) : (
+                        <div>
+                            {error && (
+                                <p role="status">
+                                    {error} Showing today instead.
+                                </p>
+                            )}
+
+                            <MatchesList
+                                selectedDate={selectedDate}
+                                onDateChange={handleDateChange}
+                            />
+                        </div>
+                    )}
+
+                    <StandingsTable />
+                </div>
+            )}
         </>
     )
 }
