@@ -1,20 +1,26 @@
+import { useState } from 'react'
 import '../../styles/layout/PageHeader.css'
 
 function PageHeader() {
+    const [logoFailed, setLogoFailed] = useState(false)
+
     return (
         <header className="page-header">
-            <div className="page-header__league">
-                <label htmlFor="league">Competition</label>
-
-                <select id="league" defaultValue="PL">
-                    <option value="PL">Premier League</option>
-                </select>
-            </div>
-
-            <h1>Every match. A clearer picture.</h1>
+            <h1 className="page-header__title">
+                {logoFailed ? (
+                    <span>Premier League</span>
+                ) : (
+                    <img
+                        className="page-header__logo"
+                        src="/images/premier-league.svg"
+                        alt="Premier League"
+                        onError={() => setLogoFailed(true)}
+                    />
+                )}
+            </h1>
 
             <p className="page-header__description">
-                Football statistics, predictions and match analysis.
+                Fixtures, results and league standings.
             </p>
         </header>
     )
